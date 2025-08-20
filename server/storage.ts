@@ -145,6 +145,14 @@ export class MemStorage implements IStorage {
 
     sampleTools.forEach(tool => this.tools.set(tool.id, tool));
 
+    // Get category IDs for reference
+    const techCategory = Array.from(this.categories.values()).find(cat => cat.slug === "technology");
+    const travelCategory = Array.from(this.categories.values()).find(cat => cat.slug === "travel");
+    const agricultureCategory = Array.from(this.categories.values()).find(cat => cat.slug === "agriculture");
+    const lifestyleCategory = Array.from(this.categories.values()).find(cat => cat.slug === "lifestyle");
+    const financeCategory = Array.from(this.categories.values()).find(cat => cat.slug === "finance");
+    const cultureCategory = Array.from(this.categories.values()).find(cat => cat.slug === "culture");
+
     // Sample articles
     const sampleArticles: Article[] = [
       {
@@ -163,7 +171,7 @@ export class MemStorage implements IStorage {
           ar: "<p>الذكاء الاصطناعي يحول كل جانب من جوانب حياتنا الرقمية، من طريقة عملنا إلى كيفية تواصلنا. في هذا التحليل الشامل، نستكشف أحدث التطورات في تكنولوجيا الذكاء الاصطناعي وتأثيراتها العالمية.</p><p>التقدم السريع في خوارزميات التعلم الآلي فتح إمكانيات جديدة للأتمتة والإبداع وحل المشكلات عبر الصناعات. من الرعاية الصحية إلى المالية، الذكاء الاصطناعي لا يغير فقط كيف نعمل - بل يعيد تعريف ما هو ممكن.</p><p>بينما ننظر نحو المستقبل، سيزداد تكامل الذكاء الاصطناعي في حياتنا اليومية، مما يخلق فرصاً وتحديات تتطلب دراسة وتخطيطاً دقيقين.</p>" 
         },
         featuredImage: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80",
-        categoryId: this.categories.get(Array.from(this.categories.values()).find(cat => cat.slug === "technology")?.id || "")?.id || "",
+        categoryId: techCategory?.id || "",
         author: { en: "Dr. Sarah Chen", ar: "د. سارة تشين" },
         readTime: 8,
         featured: true,
@@ -187,7 +195,7 @@ export class MemStorage implements IStorage {
           ar: "<p>جنوب شرق آسيا موطن لبعض من أكثر التجارب الثقافية سحراً في العالم، والتي لا يزال الكثير منها بعيداً عن السياحة الجماعية. هذه الرحلة تأخذك إلى ما وراء المسارات السياحية النمطية لاكتشاف التقاليد المحلية الأصيلة.</p><p>من الأسواق العائمة في فيتنام إلى قرى نسج الحرير القديمة في لاوس، تقدم كل وجهة رؤى فريدة للتقاليد العريقة التي تستمر في الازدهار في العالم الحديث.</p><p>انضم إلينا بينما نستكشف هذه الكنوز الثقافية المخفية ونتعلم من المجتمعات التي حافظت عليها لأجيال.</p>" 
         },
         featuredImage: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=80",
-        categoryId: this.categories.get(Array.from(this.categories.values()).find(cat => cat.slug === "travel")?.id || "")?.id || "",
+        categoryId: travelCategory?.id || "",
         author: { en: "Michael Torres", ar: "مايكل توريس" },
         readTime: 12,
         featured: false,
@@ -211,7 +219,7 @@ export class MemStorage implements IStorage {
           ar: "<p>مستقبل الزراعة يكمن في التوازن المثالي بين التكنولوجيا المتطورة والطرق التقليدية المجربة. المزارعون في جميع أنحاء العالم يكتشفون طرقاً مبتكرة لزيادة المحاصيل مع الحفاظ على صحة التربة والتنوع البيولوجي.</p><p>من الزراعة الدقيقة باستخدام الطائرات المسيّرة وأجهزة استشعار إنترنت الأشياء إلى تقنيات تناوب المحاصيل القديمة، هذا الدمج بين القديم والجديد ينشئ أنظمة غذائية أكثر مرونة واستدامة.</p><p>نستكشف دراسات حالة ناجحة من جميع أنحاء العالم حيث يحقق المزارعون نتائج رائعة من خلال الجمع بين حكمة أسلافهم وأدوات المستقبل.</p>" 
         },
         featuredImage: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1000&q=80",
-        categoryId: this.categories.get(Array.from(this.categories.values()).find(cat => cat.slug === "agriculture")?.id || "")?.id || "",
+        categoryId: agricultureCategory?.id || "",
         author: { en: "Dr. Elena Vasquez", ar: "د. إيلينا فاسكيز" },
         readTime: 6,
         featured: false,
@@ -235,7 +243,7 @@ export class MemStorage implements IStorage {
           ar: "<p>في عالمنا مفرط الاتصال، يمكن أن يتركنا الضجيج المستمر للإشعارات والتمرير اللانهائي لموجز وسائل التواصل الاجتماعي نشعر بالإرهاق وعدم التركيز. البساطة الرقمية تقدم طريقاً لاستعادة انتباهنا واستخدام التكنولوجيا بقصد.</p><p>هذه الفلسفة لا تتعلق برفض التكنولوجيا كلياً، بل بالاختيار الانتقائي للأدوات الرقمية التي تضيف قيمة حقيقية لحياتنا. من خلال تطبيق استراتيجيات بسيطة لكن فعالة، يمكننا تقليل الفوضى الرقمية وتعزيز رفاهيتنا.</p><p>اكتشف كيفية إنشاء حدود، وتنسيق بيئتك الرقمية، وتطوير عادات تدعم أهدافك بدلاً من إفشالها.</p>" 
         },
         featuredImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80",
-        categoryId: this.categories.get(Array.from(this.categories.values()).find(cat => cat.slug === "lifestyle")?.id || "")?.id || "",
+        categoryId: lifestyleCategory?.id || "",
         author: { en: "Anna Kowalski", ar: "آنا كوفالسكي" },
         readTime: 7,
         featured: false,
@@ -259,7 +267,7 @@ export class MemStorage implements IStorage {
           ar: "<p>ظهور العملة المشفرة تحدى بشكل جوهري الأنظمة المالية التقليدية وفتح إمكانيات جديدة للتفاعل الاقتصادي العالمي. من بداية البيتكوين إلى صعود العملات الرقمية للبنوك المركزية، المشهد المالي يتطور بسرعة.</p><p>هذا التحول يمتد إلى ما هو أبعد من التكنولوجيا المجردة ليشمل أسئلة السيادة النقدية والشمول المالي والاستقرار الاقتصادي. الدول في جميع أنحاء العالم تتصارع مع كيفية تنظيم أو اعتماد أو دمج هذه الأشكال الجديدة من القيمة الرقمية.</p><p>نفحص الحالة الحالية لاعتماد العملة المشفرة والتطورات التنظيمية وما قد يحمله المستقبل للمال في عالم رقمي متزايد.</p>" 
         },
         featuredImage: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1000&q=80",
-        categoryId: this.categories.get(Array.from(this.categories.values()).find(cat => cat.slug === "finance")?.id || "")?.id || "",
+        categoryId: financeCategory?.id || "",
         author: { en: "James Richardson", ar: "جيمس ريتشاردسون" },
         readTime: 10,
         featured: false,
@@ -283,7 +291,7 @@ export class MemStorage implements IStorage {
           ar: "<p>أشكال الفن الأصلي، التي همشتها المؤسسات الثقافية السائدة طويلاً، تشهد نهضة قوية في الثقافة المعاصرة. من معارض المتاحف إلى منصات الأزياء الراقية، يتم الاحتفاء بالتقنيات والزخارف التقليدية وإعادة تفسيرها لجماهير جديدة.</p><p>هذه الحركة الثقافية تتجاوز التقدير المجرد لتشمل أسئلة الملكية الثقافية والتعاون والحفاظ على المعرفة التقليدية. الفنانون يتنقلون في التوازن الدقيق بين تكريم التقاليد الأجدادية وخلق الصلة المعاصرة.</p><p>نستكشف كيف تعيد هذه النهضة الفنية تشكيل الحوارات الثقافية وتخلق فرصاً جديدة للمجتمعات الأصلية في جميع أنحاء العالم.</p>" 
         },
         featuredImage: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1000&q=80",
-        categoryId: this.categories.get(Array.from(this.categories.values()).find(cat => cat.slug === "culture")?.id || "")?.id || "",
+        categoryId: cultureCategory?.id || "",
         author: { en: "Dr. Maria Gonzalez", ar: "د. ماريا غونزاليز" },
         readTime: 9,
         featured: false,
