@@ -241,6 +241,8 @@ export class MemStorage implements IStorage {
     const article: Article = {
       ...insertArticle,
       id,
+      featured: insertArticle.featured ?? false,
+      published: insertArticle.published ?? false,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -249,7 +251,7 @@ export class MemStorage implements IStorage {
     // Update category article count
     const category = this.categories.get(article.categoryId);
     if (category) {
-      category.articleCount++;
+      category.articleCount = (category.articleCount || 0) + 1;
       this.categories.set(category.id, category);
     }
     
@@ -273,8 +275,8 @@ export class MemStorage implements IStorage {
     if (deleted) {
       // Update category article count
       const category = this.categories.get(article.categoryId);
-      if (category && category.articleCount > 0) {
-        category.articleCount--;
+      if (category && (category.articleCount || 0) > 0) {
+        category.articleCount = (category.articleCount || 0) - 1;
         this.categories.set(category.id, category);
       }
     }
