@@ -3,6 +3,7 @@ import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdSlot } from "@/components/ad-slot";
 import { useLanguage } from "@/hooks/use-language";
+import { t } from "@/lib/i18n";
 
 export function Footer() {
   const { language, setLanguage } = useLanguage();
@@ -44,7 +45,7 @@ export function Footer() {
           <div className="md:col-span-1">
             <h4 className="text-xl font-bold text-brand-primary mb-4">The Global Pulse</h4>
             <p className="text-brand-secondary text-sm mb-6">
-              A premier digital magazine serving curious minds worldwide with quality content and innovative tools.
+              {language === 'ar' ? 'مجلة رقمية رائدة تخدم العقول الفضولية في جميع أنحاء العالم بمحتوى عالي الجودة وأدوات مبتكرة.' : 'A premier digital magazine serving curious minds worldwide with quality content and innovative tools.'}
             </p>
             
             {/* Social Media Links */}
@@ -68,7 +69,7 @@ export function Footer() {
 
           {/* Categories */}
           <div>
-            <h5 className="font-semibold text-brand-primary mb-4">Categories</h5>
+            <h5 className="font-semibold text-brand-primary mb-4">{t('categories', language)}</h5>
             <ul className="space-y-2 text-sm">
               {categoryLinks.map((category) => (
                 <li key={category.slug}>
@@ -84,7 +85,7 @@ export function Footer() {
 
           {/* Tools */}
           <div>
-            <h5 className="font-semibold text-brand-primary mb-4">Tools</h5>
+            <h5 className="font-semibold text-brand-primary mb-4">{t('tools', language)}</h5>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href={`/${language}/tools`}>
@@ -140,7 +141,7 @@ export function Footer() {
 
         <div className="border-t border-gray-200 pt-8 flex flex-col sm:flex-row justify-between items-center">
           <p className="text-brand-secondary text-sm">
-            © 2024 The Global Pulse. All rights reserved.
+            © 2024 The Global Pulse. {t('allRightsReserved', language)}.
           </p>
           <div className="flex items-center space-x-4 mt-4 sm:mt-0">
             <span className="text-brand-secondary text-sm">Available in:</span>

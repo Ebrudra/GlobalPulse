@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Category } from "@shared/schema";
 import { useLanguage } from "@/hooks/use-language";
-import { getTranslation } from "@/lib/i18n";
+import { getTranslation, t } from "@/lib/i18n";
 
 interface CategoryCardProps {
   category: Category;
@@ -29,7 +29,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
           {getTranslation(category.name, language)}
         </h4>
         <p className="text-xs text-brand-secondary">
-          {category.articleCount} articles
+          {category.articleCount} {t('articles', language)}
         </p>
       </a>
     </Link>

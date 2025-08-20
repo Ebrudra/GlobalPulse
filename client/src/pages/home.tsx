@@ -9,7 +9,7 @@ import { UnitConverter } from "@/components/tools/unit-converter";
 import { ImageCompressor } from "@/components/tools/image-compressor";
 import { AIPromptGenerator } from "@/components/tools/ai-prompt-generator";
 import { useLanguage } from "@/hooks/use-language";
-import { getTranslation } from "@/lib/i18n";
+import { getTranslation, t } from "@/lib/i18n";
 import { Category, Article } from "@shared/schema";
 
 export default function Home() {
@@ -49,11 +49,11 @@ export default function Home() {
             <div>
               <div className="flex items-center space-x-2 mb-4">
                 <span className="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
-                  FEATURED
+                  {t('featured', language)}
                 </span>
                 {featuredCategory && (
                   <span className="text-brand-secondary text-sm">
-                    {getTranslation(featuredCategory.name, language)} • {featuredArticle.readTime} min read
+                    {getTranslation(featuredCategory.name, language)} • {featuredArticle.readTime} {t('minRead', language)}
                   </span>
                 )}
               </div>
@@ -66,7 +66,7 @@ export default function Home() {
               <div className="flex items-center space-x-6">
                 <Link href={`/${language}/article/${featuredArticle.slug}`}>
                   <Button className="bg-brand-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-opacity-90 transition-colors">
-                    Read Article
+                    {t('readArticle', language)}
                   </Button>
                 </Link>
                 <SocialShare 

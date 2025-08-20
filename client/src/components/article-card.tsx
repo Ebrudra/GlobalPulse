@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Article, Category } from "@shared/schema";
 import { useLanguage } from "@/hooks/use-language";
-import { getTranslation } from "@/lib/i18n";
+import { getTranslation, t } from "@/lib/i18n";
 
 interface ArticleCardProps {
   article: Article;
@@ -45,7 +45,7 @@ export function ArticleCard({ article, category, featured = false, className = '
             {article.featured && (
               <div className="absolute top-3 right-3">
                 <span className="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
-                  FEATURED
+                  {t('featured', language)}
                 </span>
               </div>
             )}
@@ -69,7 +69,7 @@ export function ArticleCard({ article, category, featured = false, className = '
           
           <div className={`flex items-center justify-between ${featured ? 'text-sm' : 'text-xs'} text-brand-secondary`}>
             <span>{getTranslation(article.author, language)}</span>
-            <span>{article.readTime} min read</span>
+            <span>{article.readTime} {t('minRead', language)}</span>
           </div>
         </a>
       </Link>

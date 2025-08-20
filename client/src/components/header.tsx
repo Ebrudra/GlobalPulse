@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { AdSlot } from "@/components/ad-slot";
 import { useLanguage } from "@/hooks/use-language";
+import { t } from "@/lib/i18n";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -13,10 +14,10 @@ export function Header() {
   const { language } = useLanguage();
 
   const navigationItems = [
-    { href: `/${language}`, label: 'Home' },
-    { href: `/${language}/categories`, label: 'Categories' },
-    { href: `/${language}/tools`, label: 'Tools' },
-    { href: `/${language}/about`, label: 'About' },
+    { href: `/${language}`, label: t('home', language) },
+    { href: `/${language}/categories`, label: t('categories', language) },
+    { href: `/${language}/tools`, label: t('tools', language) },
+    { href: `/${language}/about`, label: t('about', language) },
   ];
 
   const isActive = (href: string) => {

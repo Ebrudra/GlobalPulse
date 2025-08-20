@@ -1,5 +1,7 @@
 import { Facebook, Twitter, Linkedin, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/hooks/use-language";
+import { t } from "@/lib/i18n";
 
 interface SocialShareProps {
   url: string;
@@ -53,7 +55,7 @@ export function SocialShare({ url, title, className = '' }: SocialShareProps) {
           className={`text-brand-secondary ${link.color} transition-colors p-2`}
         >
           <link.icon className="h-5 w-5" />
-          <span className="sr-only">Share on {link.name}</span>
+          <span className="sr-only">{t('shareOn', useLanguage().language)} {link.name}</span>
         </Button>
       ))}
     </div>

@@ -10,6 +10,8 @@ import Home from "@/pages/home";
 import CategoryPage from "@/pages/category";
 import ArticlePage from "@/pages/article";
 import ToolsPage from "@/pages/tools";
+import CategoriesPage from "@/pages/categories";
+import AboutPage from "@/pages/about";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -17,9 +19,11 @@ function Router() {
     <Switch>
       {/* Language-prefixed routes */}
       <Route path="/:lang" component={Home} />
+      <Route path="/:lang/categories" component={CategoriesPage} />
       <Route path="/:lang/category/:slug" component={CategoryPage} />
       <Route path="/:lang/article/:slug" component={ArticlePage} />
       <Route path="/:lang/tools" component={ToolsPage} />
+      <Route path="/:lang/about" component={AboutPage} />
       
       {/* Root redirect */}
       <Route path="/" component={() => {
