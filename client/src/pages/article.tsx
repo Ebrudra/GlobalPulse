@@ -21,7 +21,10 @@ export default function ArticlePage() {
     queryKey: ["/api/categories", article?.categoryId],
     enabled: !!article?.categoryId,
     queryFn: async () => {
-      const res = await fetch(`/api/categories/${article?.categoryId}`);
+      const res = await fetch(`/api/categories/id/${article?.categoryId}`);
+      if (!res.ok) {
+        throw new Error('Category not found');
+      }
       return res.json();
     },
   });
@@ -59,8 +62,12 @@ export default function ArticlePage() {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-brand-primary mb-4">Article Not Found</h1>
-          <p className="text-brand-secondary">The article you're looking for doesn't exist.</p>
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">
+            Article Not Found
+          </h1>
+          <p className="text-gray-600">
+            The article you are looking for could not be found.
+          </p>
         </div>
       </div>
     );
